@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mang Lito's — Filipino BBQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #fdf8f1;
+    --dark: #1c1408;
+    --accent: #d4520a;
+    --accent2: #f5a623;
+    --text: #3a2e1e;
+    --muted: #8a7a65;
+    --surface: #fff9f0;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--dark);
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--accent2);
+    font-size: 1.5rem;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent2); }
+
+  /* HERO */
+  .hero {
+    background: var(--dark);
+    padding: 100px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 80% at 80% 50%, rgba(212,82,10,0.15) 0%, transparent 70%);
+  }
+  .hero-text { position: relative; }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent2);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--accent2);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent2);
+  }
+  .hero p {
+    color: rgba(255,255,255,0.6);
+    line-height: 1.75;
+    font-size: 1.05rem;
+    max-width: 400px;
+    margin-bottom: 36px;
+  }
+  .btn {
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn:hover { background: #b8420a; transform: translateY(-1px); }
+
+  /* Hero visual */
+  .hero-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    position: relative;
+  }
+  .hero-plate {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-plate.tall { grid-row: span 2; min-height: 220px; }
+  .hero-plate.short { min-height: 100px; }
+
+  /* MENU */
+  .menu { padding: 100px 48px; }
+  .menu-header { text-align: center; margin-bottom: 60px; }
+  .section-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--dark);
+  }
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--accent2);
+    margin: 16px auto 0;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .menu-card {
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  }
+  .menu-img {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+  }
+  .menu-img-1 { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+  .menu-img-2 { background: linear-gradient(135deg, #a8edea, #fed6e3); }
+  .menu-img-3 { background: linear-gradient(135deg, #ffeaa7, #fdcb6e); }
+  .menu-img-4 { background: linear-gradient(135deg, #fd79a8, #e17055); }
+  .menu-body { padding: 20px; }
+  .menu-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .menu-body p { color: var(--muted); font-size: 0.875rem; line-height: 1.5; margin-bottom: 14px; }
+  .menu-price {
+    font-weight: 500;
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--dark);
+    padding: 100px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-visual {
+    background: rgba(255,255,255,0.04);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 48px;
+    text-align: center;
+    font-size: 6rem;
+  }
+  .about-text .section-tag { color: var(--accent2); }
+  .about-text .section-title { color: #fff; text-align: left; }
+  .about-text .divider { margin: 16px 0 0; }
+  .about-text p {
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+    margin-top: 24px;
+    font-size: 1rem;
+  }
+
+  /* CONTACT */
+  .contact {
+    padding: 80px 48px;
+    background: var(--accent);
+    text-align: center;
+    color: #fff;
+  }
+  .contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+  }
+  .contact p { opacity: 0.85; margin-bottom: 32px; font-size: 1.05rem; }
+  .contact .btn {
+    background: #fff;
+    color: var(--accent);
+  }
+  .contact .btn:hover { background: #f0f0f0; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer p { color: rgba(255,255,255,0.4); font-size: 0.8rem; }
+
+  @media (max-width: 700px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero, .about { grid-template-columns: 1fr; padding: 60px 24px; }
+    .hero-visual { display: none; }
+    .menu { padding: 60px 24px; }
+    .contact { padding: 60px 24px; }
+    footer { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Mang Lito's</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Authentic Filipino BBQ</div>
+    <h1>Grilled with <em>love</em> since 1998.</h1>
+    <p>Mang Lito's has been serving the best inihaw in the neighborhood for over 25 years. Come taste why everyone keeps coming back.</p>
+    <a href="#menu" class="btn">See Our Menu</a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-plate tall">🍢</div>
+    <div class="hero-plate short">🍚</div>
+    <div class="hero-plate short">🥩</div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-header">
+    <div class="section-tag">Our Specialties</div>
+    <div class="section-title">What We Serve</div>
+    <div class="divider"></div>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-img menu-img-1">🍢</div>
+      <div class="menu-body">
+        <h3>Isaw ng Manok</h3>
+        <p>Marinated chicken intestines grilled over charcoal. Served with our special vinegar dip.</p>
+        <div class="menu-price">₱15 / stick</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img menu-img-2">🐷</div>
+      <div class="menu-body">
+        <h3>Liempo BBQ</h3>
+        <p>Thick-cut pork belly, slow-grilled and glazed with our secret sweet marinade.</p>
+        <div class="menu-price">₱80 / piece</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img menu-img-3">🍗</div>
+      <div class="menu-body">
+        <h3>BBQ Chicken</h3>
+        <p>Whole leg quarter marinated overnight and grilled to juicy perfection.</p>
+        <div class="menu-price">₱95 / piece</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img menu-img-4">🫙</div>
+      <div class="menu-body">
+        <h3>Combo Meal</h3>
+        <p>Your choice of BBQ + steaming rice + atchara + a cold drink. Best value!</p>
+        <div class="menu-price">₱120 / set</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">🔥</div>
+  <div class="about-text">
+    <div class="section-tag">Our Story</div>
+    <div class="section-title">Family. Fire. Flavor.</div>
+    <div class="divider"></div>
+    <p>Mang Lito started this small ihawan with nothing but a grill, a family recipe, and a dream. Today, we're still using the same recipe — because why change what works? Every stick is grilled fresh, every order is made with pride.</p>
+    <p style="margin-top:16px;">We're open every day from <strong style="color:#fff;">10am–10pm</strong>. Find us at the corner of Rizal St. and Mabini Ave., right beside the old church.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2>Ready to Order?</h2>
+  <p>Call us or drop by — we're always open and always grilling.</p>
+  <a href="tel:+63900000000" class="btn">📞 Call Us Now</a>
+</section>
+
+<footer>
+  <p>© 2026 Mang Lito's BBQ — All rights reserved</p>
+  <p>Rizal St., Mabini Ave. · Open 10am–10pm daily</p>
+</footer>
+
+</body>
+</html>
